@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar Open Source — Repositórios Oficiais de IA</title>
+  <meta name="description" content="Todos os repositórios open-source de Inteligência Artificial apresentados nos vídeos do canal Radar Open Source, organizados e explicados em português." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050914;
+      --card: #0c1426;
+      --card-hover: #111d36;
+      --border: rgba(56, 189, 248, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --orange: #f97316;
+      --purple: #a855f7;
+      --rose: #f43f5e;
+      --yellow: #eab308;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #0e1d3a 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 20px 16px 64px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding: 24px 0 28px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #4ade80;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+    h1 {
+      font-size: clamp(28px, 6vw, 42px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    h1 span { color: var(--green); }
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 560px;
+      margin: 0 auto 20px;
+    }
+    .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      background: #ef4444;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .yt-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+    /* Search + Filter Bar */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .search-box {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--blue); }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    /* Episode Section */
+    .episode {
+      margin-bottom: 36px;
+    }
+    .ep-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .ep-title {
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .ep-kw {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #4ade80;
+    }
+
+    /* Repo Card */
+    .repo-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .repo-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-left: 4px solid var(--accent, var(--blue));
+      border-radius: 16px;
+      padding: 18px 20px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .repo-card:hover {
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+    .repo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .repo-name {
+      font-size: 18px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .repo-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.08);
+      color: var(--accent, var(--blue));
+    }
+    .repo-path {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .repo-desc {
+      color: #cbd5e1;
+      font-size: 14.5px;
+      margin-bottom: 14px;
+    }
+    .repo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.06);
+      color: #cbd5e1;
+    }
+    .gh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-weight: 800;
+      font-size: 13px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .gh-btn:hover {
+      background: #38bdf8;
+      color: #050914;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="pill"><span class="dot"></span> HUB OFICIAL • ATUALIZADO</div>
+      <h1>Radar <span>Open Source</span></h1>
+      <p class="subtitle">Todos os repositórios de IA gratuitos citados nos nossos Shorts, organizados por palavra-chave e explicados em português.</p>
+      <a class="yt-btn" href="https://www.youtube.com/@RadarOpenSourceIA?sub_confirmation=1" target="_blank" rel="noopener">
+        ▶ Inscrever-se no @RadarOpenSourceIA
+      </a>
+    </header>
+
+    <div class="controls">
+      <input id="searchInput" class="search-box" type="search" placeholder="🔎 Buscar repositório, tema ou palavra-chave (ex: RADAR, Ollama, PDF)..." />
+      <div class="filters" id="filterBar">
+        <button class="filter-btn active" data-kw="ALL">Todos</button>
+        <button class="filter-btn" data-kw="RADAR">Palavra-chave: RADAR</button>
+      </div>
+    </div>
+
+    <main id="episodesRoot"></main>
+
+    <footer>
+      Feito para a comunidade <strong>Radar Open Source</strong> • Todos os projetos listados são open-source no GitHub.
+    </footer>
+  </div>
+
+  <script>
+    const EPISODES = [
+      {
+        id: "radar",
+        keyword: "RADAR",
+        title: "5 Repositórios de IA EXPLODINDO no GitHub",
+        shortUrl: "https://youtube.com/shorts/RdOC5pJjU-8",
+        repos: [
+          {
+            num: "01",
+            name: "OpenClaw",
+            path: "openclaw/openclaw",
+            url: "https://github.com/openclaw/openclaw",
+            accent: "#22c55e",
+            desc: "Assistente de IA pessoal open-source que roda localmente na sua máquina, conecta em mais de 50 ferramentas (WhatsApp, Telegram, Slack e terminal) e ainda escreve as próprias skills sozinho.",
+            tags: ["Agente Local", "WhatsApp & Terminal", "Auto-Skills"]
+          },
+          {
+            num: "02",
+            name: "Firecrawl",
+            path: "firecrawl/firecrawl",
+            url: "https://github.com/firecrawl/firecrawl",
+            accent: "#f97316",
+            desc: "Transforma qualquer site da internet em Markdown e JSON ultra limpos em segundos — feito sob medida para alimentar LLMs e agentes de IA sem scrapers quebradiços.",
+            tags: ["220k+ Stars", "Web → Markdown", "API Open-Source"]
+          },
+          {
+            num: "03",
+            name: "MinerU",
+            path: "opendatalab/MinerU",
+            url: "https://github.com/opendatalab/MinerU",
+            accent: "#a855f7",
+            desc: "Parser avançado que converte PDFs gigantes com tabelas, gráficos e fórmulas matemáticas em Markdown ou JSON estruturado para a sua IA ler sem alucinar.",
+            tags: ["PDF → Markdown", "Tabelas & LaTeX", "Ideal p/ RAG"]
+          },
+          {
+            num: "04",
+            name: "REA (Reverse Engineer Anything)",
+            path: "morluto/rea",
+            url: "https://github.com/morluto/rea",
+            accent: "#f43f5e",
+            desc: "Conecta agentes de IA via Model Context Protocol (MCP) diretamente ao Ghidra e IDA Pro para analisar aplicativos, APKs e binários automaticamente.",
+            tags: ["MCP", "Ghidra + IDA Pro", "Engenharia Reversa"]
+          },
+          {
+            num: "05",
+            name: "Ollama",
+            path: "ollama/ollama",
+            url: "https://github.com/ollama/ollama",
+            accent: "#eab308",
+            desc: "Rode modelos abertos poderosos como Llama e DeepSeek 100% local na sua máquina com um único comando — grátis, offline e com privacidade total.",
+            tags: ["100% Local", "Llama & DeepSeek", "Grátis"]
+          }
+        ]
+      }
+    ];
+
+    let activeKw = "ALL";
+    let query = "";
+
+    function render() {
+      const root = document.getElementById("episodesRoot");
+      root.innerHTML = "";
+      const q = query.trim().toLowerCase();
+
+      for (const ep of EPISODES) {
+        if (activeKw !== "ALL" && ep.keyword !== activeKw) continue;
+        const matchedRepos = ep.repos.filter(r =>
+          !q ||
+          ep.keyword.toLowerCase().includes(q) ||
+          ep.title.toLowerCase().includes(q) ||
+          r.name.toLowerCase().includes(q) ||
+          r.path.toLowerCase().includes(q) ||
+          r.desc.toLowerCase().includes(q) ||
+          r.tags.some(t => t.toLowerCase().includes(q))
+        );
+        if (!matchedRepos.length) continue;
+
+        const sec = document.createElement("section");
+        sec.className = "episode";
+        sec.id = ep.id;
+        sec.innerHTML = `
+          <div class="ep-header">
+            <h2 class="ep-title">${ep.title}</h2>
+            <span class="ep-kw">COMENTOU: "${ep.keyword}"</span>
+          </div>
+          <div class="repo-grid">
+            ${matchedRepos.map(r => `
+              <article class="repo-card" style="--accent:${r.accent};">
+                <div class="repo-top">
+                  <div class="repo-name"><span class="repo-num">#${r.num}</span> ${r.name}</div>
+                  <div class="repo-path">${r.path}</div>
+                </div>
+                <p class="repo-desc">${r.desc}</p>
+                <div class="repo-footer">
+                  <div class="tags">${r.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+                  <a class="gh-btn" href="${r.url}" target="_blank" rel="noopener">Abrir no GitHub →</a>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        `;
+        root.appendChild(sec);
+      }
+
+      if (!root.innerHTML) {
+        root.innerHTML = `<p style="text-align:center;color:#94a3b8;padding:40px 0;">Nenhum repositório encontrado para "${query}".</p>`;
+      }
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      query = e.target.value;
+      render();
+    });
+
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeKw = btn.dataset.kw;
+      render();
+    });
+
+    // Support URL hash like #radar
+    if (location.hash) {
+      const kw = location.hash.replace("#", "").toUpperCase();
+      const match = [...document.querySelectorAll(".filter-btn")].find(b => b.dataset.kw === kw);
+      if (match) match.click();
+    }
+    render();
+  </script>
+</body>
+</html>
