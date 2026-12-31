@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Radar Open Source — Repositórios Oficiais de IA</title>
   <meta name="description" content="Todos os repositórios open-source de Inteligência Artificial apresentados nos vídeos do canal Radar Open Source, organizados e explicados em português." />
+  <!-- Google tag (gtag.js) — Radar Open Source Hub Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-51FQ9FD7WL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-51FQ9FD7WL', { send_page_view: true });
+    function trackEvent(name, params) {
+      if (typeof gtag === 'function') gtag('event', name, params || {});
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -461,7 +472,7 @@
                 <p class="repo-desc">${r.desc}</p>
                 <div class="repo-footer">
                   <div class="tags">${r.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
-                  <a class="gh-btn" href="${r.url}" target="_blank" rel="noopener">Abrir no GitHub →</a>
+                  <a class="gh-btn" href="${r.url}" target="_blank" rel="noopener" data-repo-name="${r.name}" data-repo-path="${r.path}" data-ep-kw="${ep.keyword}">Abrir no GitHub →</a>
                 </div>
               </article>
             `).join("")}
@@ -486,7 +497,30 @@
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       activeKw = btn.dataset.kw;
+      trackEvent("filter_click", { keyword: activeKw });
       render();
+    });
+
+    // Rastrear cliques nos repositórios (GitHub)
+    document.getElementById("episodesRoot").addEventListener("click", (e) => {
+      const link = e.target.closest(".gh-btn");
+      if (!link) return;
+      trackEvent("repo_click", {
+        repo_name: link.dataset.repoName || "",
+        repo_path: link.dataset.repoPath || "",
+        episode_keyword: link.dataset.epKw || "",
+        repo_url: link.href
+      });
+    });
+
+    // Rastrear cliques nos botões de redes sociais
+    document.querySelectorAll(".social-row a").forEach((a) => {
+      a.addEventListener("click", () => {
+        const net = a.classList.contains("yt-btn") ? "youtube"
+          : a.classList.contains("ig-btn") ? "instagram"
+          : a.classList.contains("tt-btn") ? "tiktok" : "social";
+        trackEvent("social_click", { network: net, target_url: a.href });
+      });
     });
 
     // Support URL hash like #radar
