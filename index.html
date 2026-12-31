@@ -318,6 +318,7 @@
       <input id="searchInput" class="search-box" type="search" placeholder="🔎 Buscar repositório, tema ou palavra-chave (ex: RADAR, Ollama, PDF)..." />
       <div class="filters" id="filterBar">
         <button class="filter-btn active" data-kw="ALL">Todos</button>
+        <button class="filter-btn" data-kw="LOCAL">Palavra-chave: LOCAL</button>
         <button class="filter-btn" data-kw="RADAR">Palavra-chave: RADAR</button>
       </div>
     </div>
@@ -331,6 +332,41 @@
 
   <script>
     const EPISODES = [
+      {
+        id: "local",
+        keyword: "LOCAL",
+        title: "Rode uma IA nível ChatGPT GRÁTIS no seu PC",
+        shortUrl: "https://www.youtube.com/@RadarOpenSourceIA/shorts",
+        repos: [
+          {
+            num: "01",
+            name: "Ollama",
+            path: "ollama/ollama",
+            url: "https://github.com/ollama/ollama",
+            accent: "#eab308",
+            desc: "Motor local que baixa e executa modelos abertos como DeepSeek-R1 e Llama 3.3 direto na sua placa de vídeo com um único comando — 100% grátis e offline.",
+            tags: ["Motor Local", "DeepSeek & Llama", "1 Comando Só"]
+          },
+          {
+            num: "02",
+            name: "Open WebUI",
+            path: "open-webui/open-webui",
+            url: "https://github.com/open-webui/open-webui",
+            accent: "#38bdf8",
+            desc: "Cria uma interface moderna igual à do ChatGPT no seu navegador (localhost:3000) conectada ao seu Ollama — com histórico, busca na web e troca rápida de modelos.",
+            tags: ["Interface ChatGPT", "Busca na Web", "Multi-Modelos"]
+          },
+          {
+            num: "03",
+            name: "AnythingLLM",
+            path: "Mintplex-Labs/anything-llm",
+            url: "https://github.com/Mintplex-Labs/anything-llm",
+            accent: "#a855f7",
+            desc: "Arraste seus próprios PDFs, contratos, planilhas e códigos para conversar com seus arquivos localmente (RAG privado) sem nunca enviar nada para a nuvem.",
+            tags: ["RAG Privado", "Lê PDFs & Código", "100% Offline"]
+          }
+        ]
+      },
       {
         id: "radar",
         keyword: "RADAR",
