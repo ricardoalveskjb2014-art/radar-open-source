@@ -329,6 +329,7 @@
       <input id="searchInput" class="search-box" type="search" placeholder="🔎 Buscar repositório, tema ou palavra-chave (ex: RADAR, Ollama, PDF)..." />
       <div class="filters" id="filterBar">
         <button class="filter-btn active" data-kw="ALL">Todos</button>
+        <button class="filter-btn" data-kw="VOZ">Palavra-chave: VOZ</button>
         <button class="filter-btn" data-kw="LOCAL">Palavra-chave: LOCAL</button>
         <button class="filter-btn" data-kw="RADAR">Palavra-chave: RADAR</button>
       </div>
@@ -343,6 +344,41 @@
 
   <script>
     const EPISODES = [
+      {
+        id: "voz",
+        keyword: "VOZ",
+        title: "Clone qualquer VOZ grátis no seu PC com IA",
+        shortUrl: "https://www.youtube.com/@RadarOpenSourceIA/shorts",
+        repos: [
+          {
+            num: "01",
+            name: "Voicebox",
+            path: "jamiepine/voicebox",
+            url: "https://github.com/jamiepine/voicebox",
+            accent: "#00e599",
+            desc: "Estúdio desktop open-source que substitui o ElevenLabs. Jogue 10 segundos de áudio para clonar qualquer voz localmente e edite tudo em múltiplas faixas com servidor REST/MCP integrado.",
+            tags: ["Alternativa ElevenLabs", "Clonagem 10s", "Editor Multipista"]
+          },
+          {
+            num: "02",
+            name: "VoiceStudio",
+            path: "debpalash/VoiceStudio",
+            url: "https://github.com/debpalash/VoiceStudio",
+            accent: "#38bdf8",
+            desc: "Suíte de voz 100% offline para clonar vozes, dublar vídeos inteiros traduzindo o idioma e gerar audiobooks completos sem limite de créditos ou cobrança por caractere.",
+            tags: ["Dublagem de Vídeo", "Audiobooks", "100% Offline"]
+          },
+          {
+            num: "03",
+            name: "Kokoro-82M",
+            path: "hexgrad/kokoro",
+            url: "https://github.com/hexgrad/kokoro",
+            accent: "#facc15",
+            desc: "Modelo open-weight ultraleve (apenas 82 milhões de parâmetros, licença Apache 2.0) com voz extremamente natural — rápido o suficiente para rodar até em CPU comum sem placa de vídeo cara.",
+            tags: ["82M Parâmetros", "Roda na CPU", "Apache 2.0 Grátis"]
+          }
+        ]
+      },
       {
         id: "local",
         keyword: "LOCAL",
