@@ -296,6 +296,64 @@
       color: #050914;
     }
 
+    /* Acordeão compacto para episódios anteriores */
+    .ep-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .ep-toggle:hover { border-color: rgba(56, 189, 248, 0.55); background: rgba(255,255,255,0.05); }
+    .ep-toggle-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .ep-chevron {
+      font-size: 14px;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .episode.open .ep-chevron { transform: rotate(180deg); color: var(--green); }
+    .ep-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.05);
+    }
+    .ep-latest {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+    .episode .repo-grid { margin-top: 14px; }
+    .episode:not(.open) .repo-grid { display: none; }
+    .show-all-wrap { text-align: center; margin: 28px 0 8px; }
+    .show-all-btn {
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .show-all-btn:hover { border-color: var(--green); color: #4ade80; }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -471,14 +529,27 @@
 
     let activeKw = "ALL";
     let query = "";
+    const openSet = new Set([EPISODES[0].id]); // Só o episódio mais recente abre por padrão
+
+    function setFilter(kw) {
+      activeKw = kw;
+      document.querySelectorAll(".filter-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.kw === kw);
+      });
+      if (kw !== "ALL") {
+        const ep = EPISODES.find(e => e.keyword === kw);
+        if (ep) openSet.add(ep.id);
+      }
+      render();
+    }
 
     function render() {
       const root = document.getElementById("episodesRoot");
       root.innerHTML = "";
       const q = query.trim().toLowerCase();
 
-      for (const ep of EPISODES) {
-        if (activeKw !== "ALL" && ep.keyword !== activeKw) continue;
+      EPISODES.forEach((ep, idx) => {
+        if (activeKw !== "ALL" && ep.keyword !== activeKw) return;
         const matchedRepos = ep.repos.filter(r =>
           !q ||
           ep.keyword.toLowerCase().includes(q) ||
@@ -488,16 +559,22 @@
           r.desc.toLowerCase().includes(q) ||
           r.tags.some(t => t.toLowerCase().includes(q))
         );
-        if (!matchedRepos.length) continue;
+        if (!matchedRepos.length) return;
 
+        const isOpen = Boolean(q) || activeKw !== "ALL" || openSet.has(ep.id);
         const sec = document.createElement("section");
-        sec.className = "episode";
+        sec.className = "episode" + (isOpen ? " open" : "");
         sec.id = ep.id;
         sec.innerHTML = `
-          <div class="ep-header">
-            <h2 class="ep-title">${ep.title}</h2>
-            <span class="ep-kw">COMENTOU: "${ep.keyword}"</span>
-          </div>
+          <button class="ep-toggle" type="button" data-toggle-ep="${ep.id}" aria-expanded="${isOpen}">
+            <div class="ep-toggle-left">
+              ${idx === 0 ? '<span class="ep-latest">🔥 MAIS RECENTE</span>' : ''}
+              <span class="ep-kw">COMENTOU: "${ep.keyword}"</span>
+              <h2 class="ep-title" style="margin:0;font-size:18px;">${ep.title}</h2>
+              <span class="ep-count">${matchedRepos.length} repos</span>
+            </div>
+            <span class="ep-chevron">▼</span>
+          </button>
           <div class="repo-grid">
             ${matchedRepos.map(r => `
               <article class="repo-card" style="--accent:${r.accent};">
@@ -515,6 +592,13 @@
           </div>
         `;
         root.appendChild(sec);
+      });
+
+      if (activeKw !== "ALL") {
+        const wrap = document.createElement("div");
+        wrap.className = "show-all-wrap";
+        wrap.innerHTML = `<button class="show-all-btn" type="button" id="showAllEps">Ver todos os episódios (${EPISODES.length}) ↓</button>`;
+        root.appendChild(wrap);
       }
 
       if (!root.innerHTML) {
@@ -530,15 +614,26 @@
     document.getElementById("filterBar").addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-btn");
       if (!btn) return;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeKw = btn.dataset.kw;
-      trackEvent("filter_click", { keyword: activeKw });
-      render();
+      trackEvent("filter_click", { keyword: btn.dataset.kw });
+      setFilter(btn.dataset.kw);
     });
 
-    // Rastrear cliques nos repositórios (GitHub)
+    // Rastrear cliques nos repositórios (GitHub) + Acordeão + Botão Ver Todos
     document.getElementById("episodesRoot").addEventListener("click", (e) => {
+      const showAll = e.target.closest("#showAllEps");
+      if (showAll) {
+        history.replaceState(null, "", location.pathname);
+        setFilter("ALL");
+        return;
+      }
+      const toggle = e.target.closest(".ep-toggle");
+      if (toggle) {
+        const id = toggle.dataset.toggleEp;
+        if (openSet.has(id)) openSet.delete(id);
+        else openSet.add(id);
+        render();
+        return;
+      }
       const link = e.target.closest(".gh-btn");
       if (!link) return;
       trackEvent("repo_click", {
@@ -559,13 +654,18 @@
       });
     });
 
-    // Support URL hash like #radar
-    if (location.hash) {
-      const kw = location.hash.replace("#", "").toUpperCase();
-      const match = [...document.querySelectorAll(".filter-btn")].find(b => b.dataset.kw === kw);
-      if (match) match.click();
+    // Suporte a link direto filtrado (?kw=VOZ ou #VOZ)
+    const urlKw = new URLSearchParams(location.search).get("kw") || location.hash.replace("#", "");
+    if (urlKw) {
+      const kw = urlKw.trim().toUpperCase();
+      if (EPISODES.some(e => e.keyword === kw)) {
+        setFilter(kw);
+      } else {
+        render();
+      }
+    } else {
+      render();
     }
-    render();
   </script>
 </body>
 </html>
