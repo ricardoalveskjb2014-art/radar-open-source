@@ -387,6 +387,7 @@
       <input id="searchInput" class="search-box" type="search" placeholder="🔎 Buscar repositório, tema ou palavra-chave (ex: RADAR, Ollama, PDF)..." />
       <div class="filters" id="filterBar">
         <button class="filter-btn active" data-kw="ALL">Todos</button>
+        <button class="filter-btn" data-kw="ECC">Palavra-chave: ECC</button>
         <button class="filter-btn" data-kw="VOZ">Palavra-chave: VOZ</button>
         <button class="filter-btn" data-kw="LOCAL">Palavra-chave: LOCAL</button>
         <button class="filter-btn" data-kw="RADAR">Palavra-chave: RADAR</button>
@@ -402,6 +403,23 @@
 
   <script>
     const EPISODES = [
+      {
+        id: "ecc",
+        keyword: "ECC",
+        title: "O projeto de 250k estrelas que TURBINA sua IA",
+        shortUrl: "https://www.youtube.com/@RadarOpenSourceIA/shorts",
+        repos: [
+          {
+            num: "01",
+            name: "Everything Claude Code (ECC)",
+            path: "affaan-m/everything-claude-code",
+            url: "https://github.com/affaan-m/everything-claude-code",
+            accent: "#00e599",
+            desc: "O maior ecossistema open-source para turbinar agentes de IA (Claude Code, Codex, Cursor e Antigravity). Traz mais de 64 agentes especializados, 180+ skills prontas, hooks de segurança e comandos automáticos para programar 10x mais rápido — 100% grátis.",
+            tags: ["250k+ Stars", "64 Agentes IA", "180+ Skills Grátis"]
+          }
+        ]
+      },
       {
         id: "voz",
         keyword: "VOZ",
